@@ -6,6 +6,18 @@
 (function () {
   "use strict";
 
+  // Red de seguridad (§6): si cualquier parte del script falla,
+  // se retira la clase .js y TODO el contenido queda visible.
+  function mostrarTodo() {
+    var raiz = document.documentElement;
+    raiz.classList.remove("js");
+    raiz.classList.add("no-js");
+    var todos = document.querySelectorAll(".reveal");
+    for (var i = 0; i < todos.length; i++) todos[i].classList.add("visible");
+  }
+
+  try {
+
   // Marca que hay JS activo (el contenido se ve sin JS — §6)
   document.documentElement.classList.remove("no-js");
   document.documentElement.classList.add("js");
@@ -141,5 +153,10 @@
         guardarConsentimiento({ necesarias: true, analiticas: !!(chk && chk.checked), fecha: Date.now() });
       }
     });
+  }
+
+  } catch (err) {
+    // Fallo inesperado: nunca dejar la página vacía (§6)
+    mostrarTodo();
   }
 })();
