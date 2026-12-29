@@ -529,6 +529,16 @@ a { color: inherit; }
   gap: 20px;
 }
 
+/* Sin scroll horizontal en móvil (§9): los hijos de grid deben poder encogerse
+   y los campos deben ocupar el ancho disponible en vez del ancho intrínseco. */
+.contacto__form,
+.contacto__datos { min-width: 0; max-width: 100%; }
+.contacto__form input,
+.contacto__form select,
+.contacto__form textarea { width: 100%; min-width: 0; max-width: 100%; }
+.contacto__datos,
+.dato p { overflow-wrap: anywhere; }
+
 .dato { display: flex; gap: 14px; align-items: flex-start; }
 .dato .ico { margin-top: 3px; }
 .dato b { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-suave); }
