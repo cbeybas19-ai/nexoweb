@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- POR DEFINIR (§10): nombre de la empresa y dominio definitivo -->
+  <title>Tu negocio necesita una página web que venda por ti | NexoWeb</title>
+  <meta name="description" content="Diseñamos, publicamos y mantenemos tu página web. Planes desde $169.700/mes con soporte, respaldos y seguridad. Cotiza gratis por WhatsApp." />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="canonical" href="https://cbeybas19-ai.github.io/nexoweb/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:title" content="Tu negocio necesita una página web que venda por ti" />
+  <meta property="og:description" content="Diseñamos, publicamos y mantenemos tu página. Tú te encargas de tu negocio." />
+  <meta property="og:image" content="img/og-plantilla.webp" /><!-- POR DEFINIR: imagen de compartir -->
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><path d='M28 72V28l44 44V28' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/><circle cx='28' cy='28' r='9' fill='white'/><circle cx='72' cy='72' r='9' fill='white'/></svg>" />
+
+  <!-- Tipografía: máx. 2 pesos (§5) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" />
+
+  <link rel="stylesheet" href="css/styles.css?v=1" />
+
+  <!-- Seguridad (§6): CSP estricta -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; object-src 'none'" />
+
+  <!-- SEO local (§6): Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Creación y mantenimiento de páginas web para negocios locales",
+    "provider": { "@type": "Organization", "name": "NexoWeb" },
+    "areaServed": "CO",
+    "serviceType": "Diseño y desarrollo de páginas web"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ===================== 3.1 BARRA SUPERIOR ===================== -->
+  <header class="nav">
+    <div class="nav__inner">
+      <!-- POR DEFINIR (§10): logo en alta -->
+      <a class="nav__logo" href="#inicio">
+        <svg class="nav__logo-icono" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 24V8l14 16V8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="8" r="3" fill="currentColor"/><circle cx="23" cy="24" r="3" fill="currentColor"/></svg>
+        <span>NexoWeb</span>
+      </a>
+
+      <button class="nav__burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav__links" id="nav-links" aria-label="Menú principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+        <!-- F1: WhatsApp según sección -->
+        <a class="nav__cta" href="https://wa.me/57000000000?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ===================== 3.2 HERO ===================== -->
+    <section class="hero">
+      <div class="hero__contenido reveal">
+        <p class="hero__franja">Páginas web para negocios locales</p>
+        <h1 class="hero__titulo">Tu negocio necesita una página web que <span class="resaltado">venda por ti</span></h1>
+        <p class="hero__sub">Diseñamos, publicamos y mantenemos tu página. Tú te encargas de tu negocio.</p>
+        <div class="hero__botones">
+          <a class="btn btn--whatsapp" href="https://wa.me/57000000000?text=Hola%2C%20quiero%20mi%20p%C3%A1gina%20web.%20%C2%BFMe%20asesoran%3F" target="_blank" rel="noopener">Quiero mi página</a>
+          <a class="btn btn--ghost" href="#servicios">Ver planes</a>
+        </div>
+      </div>
+      <div class="hero__tarjetas reveal" aria-hidden="true">
+        <div class="hero__tarjeta">Entrega en 5 a 10 días</div>
+        <div class="hero__tarjeta">Planes desde $169.700/mes</div>
+        <div class="hero__tarjeta">Soporte técnico incluido</div>
+      </div>
+    </section>
+
+    <!-- ===================== 3.3 FRANJA DE CONFIANZA ===================== -->
+    <section class="franja" aria-label="Beneficios">
+      <div class="franja__inner">
+        <div class="beneficio reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg><p>Alto rendimiento</p></div>
+        <div class="beneficio reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p>Compatible con móviles</p></div>
+        <div class="beneficio reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p>Certificado de seguridad (HTTPS)</p></div>
+        <div class="beneficio reveal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><p>Presencia en Google Maps</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3.4 PLANES (LA MÁS IMPORTANTE) ===================== -->
+    <section class="seccion" id="servicios">
+      <div class="seccion__titulo reveal">
+        <p class="cintillo">Servicios y planes</p>
+        <h2>Elige el plan de tu negocio</h2>
+        <p class="seccion__sub">Precios en pesos colombianos (COP). Referencia en dólares al cambio del día.</p>
+      </div>
+
+      <div class="planes">
+
+        <!-- 🥉 Sitio Super Básico -->
+        <article class="plan reveal">
+          <header class="plan__head">
+            <h3 class="plan__nombre">Sitio Super Básico</h3>
+            <p class="plan__tipo">Pago único</p>
+          </header>
+          <p class="plan__precio"><b>$1.011.000</b></p>
+          <p class="plan__usd">≈ $297 USD</p>
+          <ul class="plan__lista">
+            <li>1 página completa</li>
+            <li>Botón de WhatsApp</li>
+            <li>Dominio 1 año*</li>
+          </ul>
+          <p class="plan__horas">Pago único, sin mensualidad</p>
+          <a class="btn btn--plan" href="https://wa.me/57000000000?text=Hola%2C%20me%20interesa%20el%20Sitio%20Super%20B%C3%A1sico%20(%241.011.000).%20%C2%BFMe%20asesoran%3F" target="_blank" rel="noopener">Contratar por WhatsApp</a>
+        </article>
+
+        <!-- 🥉 Plan Básico -->
+        <article class="plan reveal">
+          <header class="plan__head">
+            <h3 class="plan__nombre">Plan Básico</h3>
+            <p class="plan__tipo">Mensual</p>
+          </header>
+          <p class="plan__precio"><b>$169.700</b><span>/mes</span></p>
+          <p class="plan__usd">≈ $50 USD/mes <span class="aviso-precio" title="Precio pendiente de validación (D1)">*</span></p>
+          <ul class="plan__lista">
+            <li>Actualizaciones</li>
+            <li>Respaldos</li>
+            <li>Seguridad</li>
+            <li>Reporte mensual</li>
+          </ul>
+          <p class="plan__horas"><b>1,5 h/mes incluidas</b> · horas no acumulables; lo que exceda se cobra a $120.000/h</p>
+          <a class="btn btn--plan" href="https://wa.me/57000000000?text=Hola%2C%20me%20interesa%20el%20Plan%20B%C3%A1sico%20(%24169.700%2Fmes).%20%C2%BFMe%20asesoran%3F" target="_blank" rel="noopener">Contratar por WhatsApp</a>
+        </article>
+
+        <!-- ⭐ Plan Crecimiento (RECOMENDADO) -->
+        <article class="plan plan--destacado reveal">
+          <p class="plan__sello">Plan recomendado</p>
+          <header class="plan__head">
+            <h3 class="plan__nombre">Plan Crecimiento</h3>
+            <p class="plan__tipo">Mensual</p>
+          </header>
+          <p class="plan__precio"><b>$426.800</b><span>/mes</span></p>
+          <p class="plan__usd">≈ $125 USD/mes</p>
+          <ul class="plan__lista">
+            <li>Todo lo del Plan Básico</li>
+            <li>Cambios de contenido</li>
+            <li>SEO básico</li>
+          </ul>
+          <p class="plan__horas"><b>Horas incluidas/mes:</b> por definir* · horas no acumulables; lo que exceda se cobra a $120.000/h</p>
+          <a class="btn btn--whatsapp plan__btn-destacado" href="https://wa.me/57000000000?text=Hola%2C%20me%20interesa%20el%20Plan%20Crecimiento%20(%24426.800%2Fmes)%2C%20el%20recomendado.%20%C2%BFMe%20asesoran%3F" target="_blank" rel="noopener">Contratar por WhatsApp</a>
+        </article>
+
+        <!-- 🥇 Plan Avanzado -->
+        <article class="plan reveal">
+          <header class="plan__head">
+            <h3 class="plan__nombre">Plan Avanzado</h3>
+            <p class="plan__tipo">Mensual</p>
+          </header>
+          <p class="plan__precio"><b>$769.600</b><span>/mes</span></p>
+          <p class="plan__usd">≈ $226 USD/mes</p>
+          <ul class="plan__lista">
+            <li>Todo lo del Plan Crecimiento</li>
+            <li>Mejoras y funciones nuevas</li>
+            <li>Soporte prioritario</li>
+          </ul>
+          <p class="plan__horas"><b>Horas incluidas/mes:</b> por definir* · horas no acumulables; lo que exceda se cobra a $120.000/h</p>
+          <a class="btn btn--plan" href="https://wa.me/57000000000?text=Hola%2C%20me%20interesa%20el%20Plan%20Avanzado%20(%24769.600%2Fmes).%20%C2%BFMe%20asesoran%3F" target="_blank" rel="noopener">Contratar por WhatsApp</a>
+        </article>
+      </div>
+
+      <p class="planes__nota reveal">* Dominio 1 año y horas incluidas de los planes mensuales: por confirmar. Precios sujetos a IVA según definición de Contaduría.</p>
+    </section>
+
+    <!-- ===================== 3.5 PROCESO ===================== -->
+    <section class="seccion seccion--alterna" id="proceso">
+      <div class="seccion__titulo reveal">
+        <p class="cintillo">Proceso</p>
+        <h2>Cómo trabajamos</h2>
+      </div>
+
+      <ol class="pasos">
+        <li class="paso reveal"><span class="paso__num">1</span><h3>Diagnóstico</h3><p>Hablamos de tu negocio (sin costo)</p></li>
+        <li class="paso reveal"><span class="paso__num">2</span><h3>Diseño</h3><p>Tú apruebas el diseño antes de programar</p></li>
+        <li class="paso reveal"><span class="paso__num">3</span><h3>Programación</h3><p>Construimos tu página</p></li>
+        <li class="paso reveal"><span class="paso__num">4</span><h3>Publicación</h3><p>Tu página en internet con tu dominio</p></li>
+        <li class="paso reveal"><span class="paso__num">5</span><h3>Soporte</h3><p>Mantenimiento mensual y cambios</p></li>
+      </ol>
+    </section>
+
+    <!-- ===================== 3.6 TRABAJOS / PORTAFOLIO ===================== -->
+    <section class="seccion" id="trabajos">
+      <div class="seccion__titulo reveal">
+        <p class="cintillo">Trabajos</p>
+        <h2>Proyectos que hemos entregado</h2>
+        <p class="seccion__sub">Muestras de referencia — el portafolio real se actualiza con cada entrega.</p>
+      </div>
+
+      <div class="galeria">
+        <article class="trabajo reveal">
+          <div class="trabajo__img" data-tipo="restaurante" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <div class="trabajo__capa"><h3>Restaurante La Mesa</h3><p>Menú digital + pedidos por WhatsApp</p><span class="etiqueta-muestra">muestra</span></div>
+        </article>
+        <article class="trabajo reveal">
+          <div class="trabajo__img" data-tipo="tienda" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <div class="trabajo__capa"><h3>Tienda Moda Local</h3><p>Catálogo con precios y novedades</p><span class="etiqueta-muestra">muestra</span></div>
+        </article>
+        <article class="trabajo reveal">
+          <div class="trabajo__img" data-tipo="servicio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <div class="trabajo__capa"><h3>Servicios Técnicos</h3><p>Presupuestos en línea y WhatsApp directo</p><span class="etiqueta-muestra">muestra</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 3.7 TESTIMONIOS ===================== -->
+    <section class="seccion seccion--alterna" id="testimonios">
+      <div class="seccion__titulo reveal">
+        <p class="cintillo">Testimonios</p>
+        <h2>Lo que dicen nuestros clientes</h2>
+      </div>
+
+      <div class="testimonios">
+        <!-- POR DEFINIR (§10): fotos y citas reales — entregable de Valentina -->
+        <figure class="testimonio reveal">
+          <div class="testimonio__avatar" aria-hidden="true">CL</div>
+          <blockquote>Testimonio pendiente de entrega (Comercial).</blockquote>
+          <figcaption><b>Por definir</b> · Negocio local</figcaption>
+        </figure>
+        <figure class="testimonio reveal">
+          <div class="testimonio__avatar" aria-hidden="true">CL</div>
+          <blockquote>Testimonio pendiente de entrega (Comercial).</blockquote>
+          <figcaption><b>Por definir</b> · Negocio local</figcaption>
+        </figure>
+        <figure class="testimonio reveal">
+          <div class="testimonio__avatar" aria-hidden="true">CL</div>
+          <blockquote>Testimonio pendiente de entrega (Comercial).</blockquote>
+          <figcaption><b>Por definir</b> · Negocio local</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== 3.8 FAQ ===================== -->
+    <section class="seccion" id="preguntas">
+      <div class="seccion__titulo reveal">
+        <p class="cintillo">Preguntas frecuentes</p>
+        <h2>Preguntas y respuestas</h2>
+      </div>
+
+      <div class="faq reveal">
+        <details class="faq__item">
+          <summary>¿Cuánto demora tener mi página?</summary>
+          <p>5 a 10 días hábiles.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Tengo que pagar hosting y dominio?</summary>
+          <p>No, nosotros lo gestionamos.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Cómo pago?</summary>
+          <p>Transferencia, Nequi, Daviplata o tarjeta.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Puedo actualizar yo los textos?</summary>
+          <p>Sí, en el plan Crecimiento y Avanzado.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Qué pasa si me quedo sin horas?</summary>
+          <p>Se cobra $120.000/hora adicional.</p>
+        </details>
+        <details class="faq__item">
+          <summary>¿Tienen garantía?</summary>
+          <p>30 días de soporte técnico incluido.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== 3.9 CONTACTO ===================== -->
+    <section class="seccion seccion--alterna" id="contacto">
+      <div class="seccion__titulo reveal">
+        <p class="cintillo">Contacto</p>
+        <h2>Hablemos de tu página</h2>
+      </div>
+
+      <div class="contacto">
+        <!-- F2: validación en JS; sin JS se envía por WhatsApp con <noscript> -->
+        <form class="contacto__form reveal" id="form-contacto" novalidate>
+          <label>
+            Nombre *
+            <input type="text" name="nombre" autocomplete="name" required maxlength="80" placeholder="Tu nombre" />
+            <small class="campo-error" data-error="nombre" hidden>Escribe tu nombre.</small>
+          </label>
+          <label>
+            Negocio
+            <input type="text" name="negocio" autocomplete="organization" maxlength="80" placeholder="Nombre de tu negocio" />
+          </label>
+          <label>
+            Teléfono *
+            <input type="tel" name="telefono" autocomplete="tel" required maxlength="30" placeholder="300 000 0000" />
+            <small class="campo-error" data-error="telefono" hidden>Escribe un teléfono válido (mínimo 7 dígitos).</small>
+          </label>
+          <label>
+            Plan de interés
+            <select name="plan">
+              <option value="">Aún no lo sé — asesórenme</option>
+              <option>Sitio Super Básico ($1.011.000 único)</option>
+              <option>Plan Básico ($169.700/mes)</option>
+              <option>Plan Crecimiento ($426.800/mes)</option>
+              <option>Plan Avanzado ($769.600/mes)</option>
+            </select>
+          </label>
+          <label>
+            Mensaje
+            <textarea name="mensaje" rows="4" maxlength="500" placeholder="Cuéntanos de tu negocio"></textarea>
+          </label>
+
+          <!-- F5: consentimiento NO pre-marcado -->
+          <label class="casilla">
+            <input type="checkbox" name="privacidad" required />
+            <span>Acepto la <a href="legal/privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> *</span>
+          </label>
+          <small class="campo-error" data-error="privacidad" hidden>Debes aceptar la Política de Privacidad.</small>
+
+          <button class="btn btn--whatsapp" type="submit">Enviar por WhatsApp</button>
+          <p class="contacto__nota">Se abrirá WhatsApp con tu mensaje listo para enviar. Tus datos no se guardan en ningún servidor.</p>
+          <noscript><p class="contacto__nota">Sin JavaScript: escríbenos directo por <a href="https://wa.me/57000000000" target="_blank" rel="noopener">WhatsApp</a>.</p></noscript>
+        </form>
+
+        <aside class="contacto__datos reveal">
+          <!-- POR DEFINIR (§10): datos de contacto reales -->
+          <div class="dato"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><b>Correo</b><a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></div></div>
+          <div class="dato"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><b>Teléfono</b><a href="tel:+57000000000">+57 000 000 0000</a></div></div>
+          <div class="dato"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Dirección</b><p>Por definir</p></div></div>
+          <div class="dato"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><div><b>Horario</b><p>Lun a Vie · 8:00 a.m. – 6:00 p.m.</p></div></div>
+          <!-- Mapa de Google: se incrusta cuando haya dirección (§3.9) -->
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 3.10 FOOTER ===================== -->
+  <footer class="pie">
+    <div class="pie__inner">
+      <div class="pie__marca">
+        <svg class="nav__logo-icono" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 24V8l14 16V8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="8" r="3" fill="currentColor"/><circle cx="23" cy="24" r="3" fill="currentColor"/></svg>
+        <div>
+          <b>NexoWeb</b>
+          <p>Páginas web que venden, para negocios que crecen.</p>
+        </div>
+      </div>
+      <nav class="pie__links" aria-label="Enlaces legales">
+        <a href="legal/privacidad.html">Privacidad</a>
+        <a href="legal/terminos.html">Términos</a>
+        <a href="legal/cookies.html">Cookies</a>
+      </nav>
+      <div class="pie__redes" aria-label="Redes sociales"><!-- POR DEFINIR (§10) -->
+        <a href="#" aria-label="Facebook" hidden>Facebook</a>
+        <a href="#" aria-label="Instagram" hidden>Instagram</a>
+      </div>
+      <p class="pie__ano">© <span id="pie-ano">2026</span> NexoWeb — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- F1: WhatsApp flotante en TODA la página -->
+  <a class="wa-float" href="https://wa.me/57000000000?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28"><path fill="currentColor" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.6 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.9 0-3.7-.5-5.2-1.4l-.4-.2-4.9 1 1-4.8-.3-.4c-1-1.6-1.5-3.4-1.5-5.3C4.7 9.4 9.7 4.5 16 4.5S27.3 9.4 27.3 15 22.3 24.8 16 24.8zm6.1-7.3c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.4-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.5 3.8 6 5.3.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.5z"/></svg>
+  </a>
+
+  <!-- F4: Banner de cookies (aparece en la primera visita) -->
+  <div class="cookies" id="cookies-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+    <p>Usamos cookies para mejorar tu experiencia. Puedes aceptar, rechazar o configurar tu elección. <a href="legal/cookies.html">Más información</a>.</p>
+    <div class="cookies__botones">
+      <button class="btn btn--mini btn--aceptar" data-cookies="aceptar" type="button">Aceptar todo</button>
+      <button class="btn btn--mini btn--rechazar" data-cookies="rechazar" type="button">Rechazar todo</button>
+      <button class="btn btn--mini btn--ghost" data-cookies="configurar" type="button">Configurar</button>
+    </div>
+    <div class="cookies__config" id="cookies-config" hidden>
+      <label class="casilla"><input type="checkbox" checked disabled /> <span>Necesarias (siempre activas)</span></label>
+      <label class="casilla"><input type="checkbox" id="cookies-analiticas" /> <span>Analíticas (Google Analytics) — desactivadas hasta que aceptes</span></label>
+      <button class="btn btn--mini btn--aceptar" data-cookies="guardar" type="button">Guardar selección</button>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=1"></script>
+</body>
+</html>
