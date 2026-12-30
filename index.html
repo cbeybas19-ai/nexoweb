@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" />
 
-  <link rel="stylesheet" href="css/styles.css?v=1" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
 
   <!-- Seguridad (§6): CSP estricta -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; object-src 'none'" />
@@ -57,11 +57,38 @@
       </button>
 
       <nav class="nav__links" id="nav-links" aria-label="Menú principal">
-        <a href="#servicios">Servicios</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#trabajos">Trabajos</a>
-        <a href="#preguntas">Preguntas</a>
-        <a href="#contacto">Contacto</a>
+        <!-- Mapa de navegación: Inicio · Acerca de · Casos de éxito · Contacto -->
+        <div class="nav__grupo">
+          <a href="#inicio">Inicio</a>
+          <div class="nav__sub">
+            <a href="#form-contacto">Formulario</a>
+            <a href="#servicios">Perfil</a>
+          </div>
+        </div>
+        <div class="nav__grupo">
+          <a href="#inicio">Acerca de NexoWeb</a>
+          <div class="nav__sub">
+            <a href="#inicio">Bio</a>
+            <a href="#trabajos">Mi trabajo</a>
+            <a href="#preguntas">Tips para profesionales</a>
+          </div>
+        </div>
+        <div class="nav__grupo">
+          <a href="#testimonios">Casos de éxito</a>
+          <div class="nav__sub">
+            <a href="#testimonios">Clientes</a>
+            <a href="#trabajos">Logros</a>
+            <a href="#proceso">Cómo colaborar</a>
+          </div>
+        </div>
+        <div class="nav__grupo">
+          <a href="#contacto">Contacto</a>
+          <div class="nav__sub">
+            <a href="#redes">Redes sociales</a>
+            <a href="#form-contacto">Deja un mensaje</a>
+            <a href="tel:+57000000000">Llámame</a>
+          </div>
+        </div>
         <!-- F1: WhatsApp según sección -->
         <a class="nav__cta" href="https://wa.me/57000000000?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
       </nav>
@@ -358,11 +385,11 @@
         </div>
       </div>
       <nav class="pie__links" aria-label="Enlaces legales">
-        <a href="legal/privacidad.html">Privacidad</a>
-        <a href="legal/terminos.html">Términos</a>
-        <a href="legal/cookies.html">Cookies</a>
+        <a href="legal/terminos.html">Derechos de uso</a>
+        <a href="legal/privacidad.html">Política de privacidad</a>
+        <a href="legal/cookies.html">Política de cookies</a>
       </nav>
-      <nav class="pie__redes" aria-label="Redes sociales"><!-- POR DEFINIR (§10) -->
+      <nav class="pie__redes" id="redes" aria-label="Redes sociales"><!-- POR DEFINIR (§10) -->
         <a href="#" aria-label="Facebook" hidden>Facebook</a>
         <a href="#" aria-label="Instagram" hidden>Instagram</a>
       </nav>
@@ -390,6 +417,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=1"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

@@ -115,6 +115,29 @@ a { color: inherit; }
 }
 .nav__cta:hover { background: var(--whatsapp-oscuro) !important; }
 
+/* Submenús del mapa de navegación (escritorio: se despliegan al pasar/enfocar) */
+.nav__grupo { position: relative; }
+.nav__grupo > a::after {
+  content: ""; display: inline-block; width: 6px; height: 6px;
+  margin-left: 6px; vertical-align: 2px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); opacity: 0.55;
+}
+.nav__sub {
+  position: absolute; top: 100%; left: 0; z-index: 60;
+  min-width: 220px; padding: 8px;
+  display: grid; gap: 2px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+  opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.nav__grupo:hover .nav__sub,
+.nav__grupo:focus-within .nav__sub { opacity: 1; visibility: visible; transform: none; }
+.nav__sub a { display: block; padding: 9px 12px; border-radius: 10px; font-size: 0.9rem; text-align: left; }
+
 .nav__burger {
   display: none;
   flex-direction: column;
@@ -638,13 +661,17 @@ a { color: inherit; }
   .contacto { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 700px) {
+/* Menú móvil: el marcador de hamburguesa aparece antes (860 px) porque el menú
+   con submenús necesita más ancho que los 700 px del resto de la maquetación. */
+@media (max-width: 860px) {
   .nav__burger { display: flex; }
 
   .nav__links {
     position: fixed;
     top: var(--nav-alto);
     left: 0; right: 0;
+    max-height: calc(100vh - var(--nav-alto));
+    overflow-y: auto;
     background: #fff;
     flex-direction: column;
     align-items: stretch;
@@ -661,10 +688,29 @@ a { color: inherit; }
   .nav__links a { padding: 13px 16px; text-align: center; font-size: 1rem; }
   .nav__cta { margin: 8px 0 0; }
 
+  .nav__grupo { display: grid; gap: 2px; }
+  .nav__grupo > a::after { display: none; }
+  .nav__sub {
+    position: static;
+    min-width: 0;
+    padding: 0 0 4px 12px;
+    margin: 0 0 4px 12px;
+    display: grid; gap: 2px;
+    background: transparent;
+    border: 0;
+    border-left: 2px solid var(--borde);
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1; visibility: visible; transform: none;
+  }
+  .nav__sub a { padding: 8px 12px; text-align: left; font-size: 0.9rem; }
+
   .nav__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
   .nav__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+}
 
+@media (max-width: 700px) {
   .hero { min-height: auto; padding-top: calc(var(--nav-alto) + 48px); }
   .seccion { padding: 60px 18px; }
   .planes { grid-template-columns: 1fr; }
