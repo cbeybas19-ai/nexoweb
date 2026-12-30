@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel interno — NexoWeb</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'none'; object-src 'none'" />
+  <link rel="stylesheet" href="panel.css?v=1" />
+</head>
+<body>
+  <header class="barra">
+    <div class="barra__marca">
+      <svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><path d="M9 24V8l14 16V8" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="8" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg>
+      <span>NexoWeb · Panel interno</span>
+    </div>
+    <div class="barra__usuario" id="barra-usuario" hidden>
+      <span id="usuario-nombre"></span>
+      <span class="etiqueta-rol" id="usuario-rol"></span>
+      <button class="btn-mini" id="btn-salir" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <!-- LOGIN -->
+    <section id="vista-login" class="tarjeta" hidden>
+      <h1>Iniciar sesión</h1>
+      <p class="nota">Acceso exclusivo para el equipo interno de NexoWeb.</p>
+      <form id="form-login" novalidate>
+        <label for="login-email">Correo</label>
+        <input id="login-email" type="email" autocomplete="username" required />
+        <label for="login-password">Contraseña</label>
+        <input id="login-password" type="password" autocomplete="current-password" required />
+        <button class="btn" type="submit" id="login-btn">Entrar</button>
+        <p class="error" id="login-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- APP -->
+    <section id="vista-app" hidden>
+      <nav class="tabs" id="tabs" aria-label="Secciones del panel">
+        <button type="button" class="tab activo" data-vista="leads">Leads</button>
+        <button type="button" class="tab" data-vista="clientes" data-roles="admin">Clientes</button>
+        <button type="button" class="tab" data-vista="auditoria" data-roles="admin">Auditoría</button>
+      </nav>
+      <p class="error" id="app-error" role="alert" hidden></p>
+
+      <section id="vista-leads" class="panel">
+        <div class="panel__cabecera">
+          <h2>Leads · mensajes del formulario</h2>
+          <button class="btn-mini" id="btn-recargar-leads" type="button">Actualizar</button>
+        </div>
+        <p class="nota" id="nota-rol"></p>
+        <div class="tabla-envoltura"><table id="tabla-leads"></table></div>
+        <div id="detalle-lead" class="ficha" hidden></div>
+      </section>
+
+      <section id="vista-clientes" class="panel" hidden>
+        <div class="panel__cabecera">
+          <h2>Clientes</h2>
+          <button class="btn-mini" id="btn-recargar-clientes" type="button">Actualizar</button>
+        </div>
+        <p class="nota">Los datos de contacto se descifran solo al abrir la ficha (queda registrado en auditoría).</p>
+        <div class="tabla-envoltura"><table id="tabla-clientes"></table></div>
+        <div id="ficha-cliente" class="ficha" hidden></div>
+      </section>
+
+      <section id="vista-auditoria" class="panel" hidden>
+        <div class="panel__cabecera">
+          <h2>Auditoría · quién vio qué y cuándo</h2>
+          <button class="btn-mini" id="btn-recargar-auditoria" type="button">Actualizar</button>
+        </div>
+        <div class="tabla-envoltura"><table id="tabla-auditoria"></table></div>
+      </section>
+    </section>
+  </main>
+
+  <p class="pie-nota">Panel interno · datos protegidos (Ley 1581) · acceso auditado</p>
+
+  <script src="config.js?v=1"></script>
+  <script src="panel.js?v=1"></script>
+</body>
+</html>

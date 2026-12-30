@@ -540,6 +540,12 @@ a { color: inherit; }
 .casilla a { color: var(--primario); }
 
 .contacto__form .btn { border: 0; }
+
+/* Trampa anti-bots: fuera de la vista y del foco, invisible para personas */
+.contacto__form .campo-trampa {
+  position: absolute; left: -9999px; top: auto;
+  width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none;
+}
 .contacto__nota { font-size: 0.83rem; color: var(--tinta-suave); text-align: center; }
 .contacto__nota a { color: var(--whatsapp-oscuro); font-weight: 700; }
 

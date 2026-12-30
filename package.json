@@ -1,0 +1,12 @@
+{
+  "name": "nexoweb-fase1",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas locales de los módulos de seguridad de la Fase 1 (cripto, JWT, Argon2id, validación).",
+  "scripts": {
+    "test": "node --test tests/crypto.test.ts tests/jwt.test.ts tests/argon2.test.ts tests/validate.test.ts"
+  },
+  "devDependencies": {
+    "hash-wasm": "^4.12.0"
+  }
+}

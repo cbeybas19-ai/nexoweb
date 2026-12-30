@@ -24,10 +24,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" />
 
-  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 
   <!-- Seguridad (§6): CSP estricta -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com; connect-src 'self' https://*.supabase.co; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; object-src 'none'" />
 
   <!-- SEO local (§6): Schema.org -->
   <script type="application/ld+json">
@@ -357,6 +357,11 @@
           </label>
           <small class="campo-error" data-error="privacidad" hidden>Debes aceptar la Política de Privacidad.</small>
 
+          <!-- Trampa anti-bots: campo oculto que una persona nunca llena -->
+          <input class="campo-trampa" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <small class="campo-error" data-error="form" hidden>No pudimos guardar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.</small>
+
           <button class="btn btn--whatsapp" type="submit">Enviar por WhatsApp</button>
           <p class="contacto__nota">Se abrirá WhatsApp con tu mensaje listo para enviar. Tus datos no se guardan en ningún servidor.</p>
           <noscript><p class="contacto__nota">Sin JavaScript: escríbenos directo por <a href="https://wa.me/57000000000" target="_blank" rel="noopener">WhatsApp</a>.</p></noscript>
@@ -417,6 +422,7 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=2"></script>
+  <script src="js/config.js?v=1"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>

@@ -73,6 +73,7 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (form.getAttribute("data-enviando") === "1") return;
 
       var nombre = String(form.elements.nombre.value || "").trim();
       var telefono = String(form.elements.telefono.value || "").trim();
@@ -89,6 +90,7 @@
       mostrarError("nombre", !okNombre);
       mostrarError("telefono", !okTel);
       mostrarError("privacidad", !okPriv);
+      mostrarError("form", false);
 
       if (!okNombre || !okTel || !okPriv) {
         var primerInvalido = form.querySelector(".campo-invalido, input[name='privacidad']:not(:checked)");
@@ -104,12 +106,106 @@
         (mensaje ? "\n\n" + mensaje : "") +
         "\n\n(Enviado desde la página web)";
 
-      // F2: nunca recarga la página
-      window.open("https://wa.me/57000000000?text=" + encodeURIComponent(texto), "_blank", "noopener");
-      form.reset();
-      mostrarError("nombre", false);
-      mostrarError("telefono", false);
-      mostrarError("privacidad", false);
+      var cfg = window.NEXOWEB_CONFIG || {};
+      var boton = form.querySelector('button[type="submit"]');
+      var etiquetaBoton = boton ? boton.textContent : "";
+
+      function urlWhatsApp(numero) {
+        var n = String(numero || "").replace(/\D/g, "");
+        if (n.length < 8) return null;
+        return "https://wa.me/" + n + "?text=" + encodeURIComponent(texto);
+      }
+
+      function abrirWhatsApp(url) {
+        var destino = url || urlWhatsApp(cfg.whatsappNumber || "57000000000");
+        if (destino) window.open(destino, "_blank", "noopener");
+      }
+
+      function terminar(ok) {
+        form.removeAttribute("data-enviando");
+        if (boton) { boton.disabled = false; boton.textContent = etiquetaBoton; }
+        if (ok) {
+          form.reset();
+          mostrarError("nombre", false);
+          mostrarError("telefono", false);
+          mostrarError("privacidad", false);
+        }
+      }
+
+      // Sin backend configurado: comportamiento actual (WhatsApp directo, sin recargar)
+      if (!cfg.guardarLeadUrl) {
+        abrirWhatsApp(null);
+        terminar(true);
+        return;
+      }
+
+      // F1.2 · Doble canal: primero se guarda en la base de datos (cifrada),
+      // después se abre WhatsApp. La pestaña se abre YA (dentro del clic) para
+      // que el navegador no la bloquee como ventana emergente; si la red o la
+      // base de datos fallan, esa misma pestaña va al WhatsApp de respaldo.
+      var ventanaWa = null;
+      try {
+        ventanaWa = window.open("", "_blank");
+        if (ventanaWa) {
+          try { ventanaWa.opener = null; } catch (e) { /* nada */ }
+          try {
+            ventanaWa.document.title = "Abriendo WhatsApp…";
+            ventanaWa.document.body.style.cssText = "font-family:system-ui,sans-serif;padding:24px;color:#0f172a";
+            ventanaWa.document.body.textContent = "Abriendo WhatsApp…";
+          } catch (e) { /* nada */ }
+        }
+      } catch (e) { ventanaWa = null; }
+
+      function llevarAWhatsApp(url) {
+        var destino = url || urlWhatsApp(cfg.whatsappNumber || "57000000000");
+        if (!destino) return;
+        if (ventanaWa && !ventanaWa.closed) {
+          try { ventanaWa.location.href = destino; return; } catch (e) { /* sigue */ }
+        }
+        // Si el navegador bloqueó la pestaña, se abre en la misma pestaña para
+        // no perder el canal de WhatsApp (el lead ya quedó guardado en la BD).
+        window.location.href = destino;
+      }
+
+      function cerrarVentanaWa() {
+        if (ventanaWa && !ventanaWa.closed) { try { ventanaWa.close(); } catch (e) { /* nada */ } }
+      }
+
+      form.setAttribute("data-enviando", "1");
+      if (boton) { boton.disabled = true; boton.textContent = "Enviando…"; }
+
+      var cuerpo = {
+        nombre: nombre,
+        negocio: negocio,
+        telefono: telefono,
+        email: "",
+        plan: plan,
+        mensaje: mensaje,
+        consentimiento: true,
+        origen: "web",
+        website: String(form.elements.website ? form.elements.website.value : "")
+      };
+
+      fetch(cfg.guardarLeadUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cuerpo)
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (data) {
+          if (data && data.ok) {
+            llevarAWhatsApp(data.whatsapp_url || null);
+            terminar(true);
+          } else {
+            cerrarVentanaWa();
+            mostrarError("form", true);
+            terminar(false);
+          }
+        })
+        .catch(function () {
+          llevarAWhatsApp(null);
+          terminar(true);
+        });
     });
 
     // Limpiar errores al escribir

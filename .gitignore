@@ -1,6 +1,17 @@
 # Datos internos — NO publicar
 HORAS.md
 
+# Secretos — NUNCA al repositorio (regla 3: llave maestra solo en .env)
+.env
+.env.*
+!.env.example
+!.env.example.*
+supabase/.env
+supabase/functions/.env
+
+# Dependencias de pruebas locales
+node_modules/
+
 # Sistema
 .DS_Store
 Thumbs.db
