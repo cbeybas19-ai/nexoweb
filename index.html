@@ -6,7 +6,7 @@
   <!-- POR DEFINIR (§10): nombre de la empresa y dominio definitivo -->
   <title>Tu negocio necesita una página web que venda por ti | NexoWeb</title>
   <meta name="description" content="Diseñamos, publicamos y mantenemos tu página web. Planes desde $169.700/mes con soporte, respaldos y seguridad. Cotiza gratis por WhatsApp." />
-  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="theme-color" content="#9a3412" />
   <link rel="canonical" href="https://cbeybas19-ai.github.io/nexoweb/" />
 
   <!-- Open Graph -->
@@ -14,17 +14,20 @@
   <meta property="og:locale" content="es_CO" />
   <meta property="og:title" content="Tu negocio necesita una página web que venda por ti" />
   <meta property="og:description" content="Diseñamos, publicamos y mantenemos tu página. Tú te encargas de tu negocio." />
-  <meta property="og:image" content="img/og-plantilla.webp" /><!-- POR DEFINIR: imagen de compartir -->
+  <meta property="og:image" content="https://cbeybas19-ai.github.io/nexoweb/img/og-plantilla.webp" />
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><path d='M28 72V28l44 44V28' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/><circle cx='28' cy='28' r='9' fill='white'/><circle cx='72' cy='72' r='9' fill='white'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%239a3412'/><path d='M28 72V28l44 44V28' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/><circle cx='28' cy='28' r='9' fill='white'/><circle cx='72' cy='72' r='9' fill='white'/></svg>" />
+
+  <!-- Fase 2: foto del hero (evita parpadeo; es el elemento más grande visible) -->
+  <link rel="preload" as="image" href="img/hero-ambiente-1600.webp" imagesrcset="img/hero-ambiente-800.webp 800w, img/hero-ambiente-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" />
 
   <!-- Tipografía: máx. 2 pesos (§5) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" />
 
-  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
 
   <!-- Seguridad (§6): CSP estricta -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com; connect-src 'self' https://*.supabase.co; frame-src https://www.google.com https://maps.google.com; base-uri 'self'; form-action 'self'; object-src 'none'" />
@@ -97,21 +100,29 @@
 
   <main id="inicio">
 
-    <!-- ===================== 3.2 HERO ===================== -->
-    <section class="hero">
-      <div class="hero__contenido reveal">
-        <p class="hero__franja">Páginas web para negocios locales</p>
-        <h1 class="hero__titulo">Tu negocio necesita una página web que <span class="resaltado">venda por ti</span></h1>
-        <p class="hero__sub">Diseñamos, publicamos y mantenemos tu página. Tú te encargas de tu negocio.</p>
-        <div class="hero__botones">
-          <a class="btn btn--whatsapp" href="https://wa.me/57000000000?text=Hola%2C%20quiero%20mi%20p%C3%A1gina%20web.%20%C2%BFMe%20asesoran%3F" target="_blank" rel="noopener">Quiero mi página</a>
-          <a class="btn btn--ghost" href="#servicios">Ver planes</a>
+    <!-- ===================== 3.2 HERO (Fase 2: foto de ambiente + degradado) ===================== -->
+    <section class="hero" aria-label="Portada">
+      <img class="hero__foto" src="img/hero-ambiente-1600.webp"
+           srcset="img/hero-ambiente-800.webp 800w, img/hero-ambiente-1600.webp 1600w"
+           sizes="100vw" width="1600" height="900" fetchpriority="high" decoding="async"
+           alt="Mesa de madera con portátil, café, cuaderno y teléfono: espacio de trabajo" />
+      <div class="hero__velo" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <div class="hero__contenido reveal">
+          <p class="hero__franja">Páginas web para negocios locales</p>
+          <h1 class="hero__titulo">Tu negocio necesita una página web que <span class="resaltado">venda por ti</span></h1>
+          <p class="hero__sub">Diseñamos, publicamos y mantenemos tu página. Tú te encargas de tu negocio.</p>
+          <div class="hero__botones">
+            <a class="btn btn--whatsapp" href="https://wa.me/57000000000?text=Hola%2C%20quiero%20mi%20p%C3%A1gina%20web.%20%C2%BFMe%20asesoran%3F" target="_blank" rel="noopener">Quiero mi página</a>
+            <a class="btn btn--claro" href="#servicios">Ver planes</a>
+          </div>
         </div>
-      </div>
-      <div class="hero__tarjetas reveal" aria-hidden="true">
-        <div class="hero__tarjeta">Entrega en 5 a 10 días</div>
-        <div class="hero__tarjeta">Planes desde $169.700/mes</div>
-        <div class="hero__tarjeta">Soporte técnico incluido</div>
+        <div class="hero__tarjetas reveal" aria-hidden="true">
+          <div class="hero__tarjeta">Entrega en 5 a 10 días</div>
+          <div class="hero__tarjeta">Planes desde $169.700/mes</div>
+          <div class="hero__tarjeta">Soporte técnico incluido</div>
+        </div>
+        <p class="hero__muestra">Imagen de muestra · Unsplash</p>
       </div>
     </section>
 
@@ -225,6 +236,48 @@
       </ol>
     </section>
 
+    <!-- ===================== FASE 2 · ASÍ TRABAJAMOS (fotos de ambiente laboral) ===================== -->
+    <section class="seccion" id="asi-trabajamos">
+      <div class="seccion__titulo reveal">
+        <p class="cintillo">Ambiente laboral</p>
+        <h2>Así trabajamos</h2>
+        <p class="seccion__sub">Fotografías de muestra de ambiente laboral (banco de imágenes gratuito Unsplash).</p>
+      </div>
+
+      <div class="ambiente">
+        <figure class="ambiente__item reveal">
+          <div class="ambiente__foto">
+            <img src="img/ambiente-diseno.webp" width="800" height="600" loading="lazy" decoding="async" alt="Mano dibujando bocetos de una página web en un cuaderno" />
+            <span class="etiqueta-muestra">muestra</span>
+          </div>
+          <figcaption>
+            <b>Diseño y aprobación</b>
+            <span>Tú apruebas el diseño antes de programar.</span>
+          </figcaption>
+        </figure>
+        <figure class="ambiente__item reveal">
+          <div class="ambiente__foto">
+            <img src="img/ambiente-programacion.webp" width="800" height="600" loading="lazy" decoding="async" alt="Portátil con código de programación en la pantalla" />
+            <span class="etiqueta-muestra">muestra</span>
+          </div>
+          <figcaption>
+            <b>Programación y pruebas</b>
+            <span>Construimos tu página y la revisamos en celular y computador.</span>
+          </figcaption>
+        </figure>
+        <figure class="ambiente__item reveal">
+          <div class="ambiente__foto">
+            <img src="img/ambiente-soporte.webp" width="800" height="600" loading="lazy" decoding="async" alt="Escritorio con portátil y monitor encendidos" />
+            <span class="etiqueta-muestra">muestra</span>
+          </div>
+          <figcaption>
+            <b>Soporte y cambios</b>
+            <span>Mantenimiento mensual y cambios después de publicar.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ===================== 3.6 TRABAJOS / PORTAFOLIO ===================== -->
     <section class="seccion" id="trabajos">
       <div class="seccion__titulo reveal">
@@ -235,15 +288,15 @@
 
       <div class="galeria">
         <article class="trabajo reveal">
-          <div class="trabajo__img" data-tipo="restaurante" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <div class="trabajo__img"><img src="img/muestra-restaurante.webp" width="800" height="500" loading="lazy" decoding="async" alt="Interior de un restaurante con mesas y sillas de madera" /></div>
           <div class="trabajo__capa"><h3>Restaurante La Mesa</h3><p>Menú digital + pedidos por WhatsApp</p><span class="etiqueta-muestra">muestra</span></div>
         </article>
         <article class="trabajo reveal">
-          <div class="trabajo__img" data-tipo="tienda" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <div class="trabajo__img"><img src="img/muestra-tienda.webp" width="800" height="500" loading="lazy" decoding="async" alt="Interior de una tienda de ropa con percheros y estantes" /></div>
           <div class="trabajo__capa"><h3>Tienda Moda Local</h3><p>Catálogo con precios y novedades</p><span class="etiqueta-muestra">muestra</span></div>
         </article>
         <article class="trabajo reveal">
-          <div class="trabajo__img" data-tipo="servicio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <div class="trabajo__img"><img src="img/muestra-servicio.webp" width="800" height="500" loading="lazy" decoding="async" alt="Manos reparando un disco duro con un destornillador" /></div>
           <div class="trabajo__capa"><h3>Servicios Técnicos</h3><p>Presupuestos en línea y WhatsApp directo</p><span class="etiqueta-muestra">muestra</span></div>
         </article>
       </div>
@@ -259,17 +312,17 @@
       <div class="testimonios">
         <!-- POR DEFINIR (§10): fotos y citas reales — entregable de Valentina -->
         <figure class="testimonio reveal">
-          <div class="testimonio__avatar" aria-hidden="true">CL</div>
+          <div class="testimonio__avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/><path d="M19 7h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/></svg></div>
           <blockquote>Testimonio pendiente de entrega (Comercial).</blockquote>
           <figcaption><b>Por definir</b> · Negocio local</figcaption>
         </figure>
         <figure class="testimonio reveal">
-          <div class="testimonio__avatar" aria-hidden="true">CL</div>
+          <div class="testimonio__avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/><path d="M19 7h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/></svg></div>
           <blockquote>Testimonio pendiente de entrega (Comercial).</blockquote>
           <figcaption><b>Por definir</b> · Negocio local</figcaption>
         </figure>
         <figure class="testimonio reveal">
-          <div class="testimonio__avatar" aria-hidden="true">CL</div>
+          <div class="testimonio__avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/><path d="M19 7h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/></svg></div>
           <blockquote>Testimonio pendiente de entrega (Comercial).</blockquote>
           <figcaption><b>Por definir</b> · Negocio local</figcaption>
         </figure>
@@ -308,6 +361,28 @@
           <summary>¿Tienen garantía?</summary>
           <p>30 días de soporte técnico incluido.</p>
         </details>
+      </div>
+    </section>
+
+    <!-- ===================== FASE 2 · SELLOS DE SEGURIDAD ===================== -->
+    <section class="seguridad" id="seguridad" aria-labelledby="seguridad-titulo">
+      <div class="seguridad__inner">
+        <p class="seguridad__cintillo">Seguridad</p>
+        <h2 class="seguridad__titulo" id="seguridad-titulo">Sellos de seguridad</h2>
+        <div class="seguridad__sellos">
+          <div class="sello reveal">
+            <span class="sello__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <div><b>HTTPS cifrado</b><p>Certificado de seguridad en todo el sitio.</p></div>
+          </div>
+          <div class="sello reveal">
+            <span class="sello__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><b>Datos protegidos · Ley 1581</b><p>Consentimiento informado y Política de Privacidad.</p></div>
+          </div>
+          <div class="sello reveal">
+            <span class="sello__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span>
+            <div><b>Respaldo diario</b><p>Copias de seguridad de la información.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -363,7 +438,7 @@
           <small class="campo-error" data-error="form" hidden>No pudimos guardar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.</small>
 
           <button class="btn btn--whatsapp" type="submit">Enviar por WhatsApp</button>
-          <p class="contacto__nota">Se abrirá WhatsApp con tu mensaje listo para enviar. Tus datos no se guardan en ningún servidor.</p>
+          <p class="contacto__nota">Se abrirá WhatsApp con tu mensaje listo para enviar. Usamos tus datos solo para responder a tu solicitud.</p>
           <noscript><p class="contacto__nota">Sin JavaScript: escríbenos directo por <a href="https://wa.me/57000000000" target="_blank" rel="noopener">WhatsApp</a>.</p></noscript>
         </form>
 
@@ -398,6 +473,7 @@
         <a href="#" aria-label="Facebook" hidden>Facebook</a>
         <a href="#" aria-label="Instagram" hidden>Instagram</a>
       </nav>
+      <p class="pie__creditos">Fotografías de muestra: Unsplash (uso libre).</p>
       <p class="pie__ano">© <span id="pie-ano">2026</span> NexoWeb — Todos los derechos reservados.</p>
     </div>
   </footer>

@@ -1,7 +1,7 @@
 # NexoWeb — Página de Ventas de Servicios Web
 
 Sitio corporativo de venta de servicios de creación y mantenimiento de páginas web, con
-panel interno y base de datos cifrada (Fase 1).
+rediseño visual cálido (Fase 2), panel interno y base de datos cifrada (Fase 1).
 
 **URL:** https://cbeybas19-ai.github.io/nexoweb/
 
@@ -12,11 +12,12 @@ index.html          → Página principal (10 secciones)
 css/styles.css      → Estilos (responsive 320–1920)
 js/config.js        → Configuración pública (URL de la función de guardado, número WhatsApp)
 js/main.js          → Menú, animaciones, formulario → BD + WhatsApp, cookies
+img/                → Fase 2: fotos WebP de muestra (Unsplash) del hero, "Así trabajamos", portafolio y OG
 legal/              → Privacidad, Términos, Cookies (borradores — pendiente abogado)
 panel/              → Panel interno: Login, Leads, Clientes, Auditoría (noindex)
 supabase/           → Fase 1: migraciones SQL, Edge Functions (Deno), script de rotación de clave
 tests/              → Pruebas unitarias locales de cripto, Argon2id, JWT y validación
-docs/               → Documentación (FASE1-BD-CIFRADO.md: arquitectura, reglas, despliegue y checklist)
+docs/               → FASE1-BD-CIFRADO.md (arquitectura, reglas, despliegue y checklist) y FASE2-REDISENO.md
 robots.txt          → SEO (bloquea /panel/)
 sitemap.xml         → Mapa del sitio
 ```
@@ -33,6 +34,12 @@ sitemap.xml         → Mapa del sitio
   - El formulario guarda primero en la base (cifrado) y luego abre WhatsApp; si la BD o el WhatsApp fallan, el otro canal sigue funcionando
   - Panel con roles `admin`, `comercial`, `lectura` y auditoría de quién vio qué y cuándo
   - Detalle completo, reglas y pasos de despliegue: [`docs/FASE1-BD-CIFRADO.md`](docs/FASE1-BD-CIFRADO.md)
+- **Fase 2 — Rediseño visual "ambiente laboral"** (paleta Opción 2 Cálido, decidida por Elena):
+  - Paleta cálida sobria (terracota `#9a3412`, tinta marrón `#261a12`, marfil `#fffdf9`, arena `#f8f1e7`) con contraste AA
+  - Hero con foto de ambiente de trabajo + degradado cálido, franja "Así trabajamos" con 3 fotos y sellos de seguridad (HTTPS cifrado · Datos protegidos Ley 1581 · Respaldo diario)
+  - Imágenes gratuitas de Unsplash optimizadas a WebP y marcadas como **"muestra"**; sin caras de banco
+  - **Cifras y testimonios en blanco** (no se inventan datos); los contadores animados no se agregaron
+  - Detalle, créditos y verificación: [`docs/FASE2-REDISENO.md`](docs/FASE2-REDISENO.md)
 - Cumple Ley 1581 (casilla de privacidad obligatoria + banner de cookies)
 
 ## Pruebas locales
@@ -53,4 +60,6 @@ npm audit         # 0 vulnerabilidades
 ## Personalización
 
 - Precios y textos: buscar `EDITAR` en `index.html`
-- Colores: variables en `css/styles.css` (`:root`)
+- Colores: variables en `css/styles.css` (`:root`, paleta "2 Cálido"); el panel replica los mismos tonos en `panel/panel.css`
+- Imágenes de muestra: `img/*.webp` (reemplazar por fotos reales del equipo cuando existan y quitar la etiqueta "muestra")
+- Al agregar o cambiar CSS/JS/imágenes, subir la versión `?v=` en `index.html` y en `legal/*.html`

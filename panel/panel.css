@@ -1,10 +1,10 @@
 /* Panel interno NexoWeb · estilos sobrios */
 :root {
-  --azul: #1d4ed8;
-  --tinta: #0f172a;
-  --suave: #475569;
-  --borde: #dbe2ec;
-  --fondo: #f1f5f9;
+  --azul: #9a3412;
+  --tinta: #261a12;
+  --suave: #5b4a3f;
+  --borde: #e8dccd;
+  --fondo: #f8f1e7;
   --blanco: #fff;
   --rojo: #b91c1c;
   --verde: #15803d;
@@ -23,11 +23,11 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-se
 .tarjeta { background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px; padding: 28px; max-width: 420px; margin: 40px auto 0; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }
 .tarjeta h1 { font-size: 1.3rem; margin-bottom: 6px; }
 .tarjeta label { display: block; font-size: 0.86rem; font-weight: 700; margin: 14px 0 5px; }
-.tarjeta input { width: 100%; padding: 11px 12px; border: 1.5px solid var(--borde); border-radius: 10px; font: inherit; background: #f8fafc; }
+.tarjeta input { width: 100%; padding: 11px 12px; border: 1.5px solid var(--borde); border-radius: 10px; font: inherit; background: #fbf6ef; }
 .tarjeta input:focus { outline: none; border-color: var(--azul); background: #fff; }
 .tarjeta form .btn { width: 100%; margin-top: 18px; }
 .btn { display: inline-block; border: 0; cursor: pointer; background: var(--azul); color: #fff; font: inherit; font-weight: 700; padding: 12px 18px; border-radius: 10px; }
-.btn:hover { background: #1e40af; }
+.btn:hover { background: #7c2d12; }
 .btn:disabled { opacity: 0.6; cursor: wait; }
 .btn-mini { border: 1px solid var(--borde); background: var(--blanco); color: var(--tinta); font: inherit; font-size: 0.82rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; cursor: pointer; }
 .btn-mini:hover { border-color: var(--azul); color: var(--azul); }
@@ -50,7 +50,7 @@ th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; colo
 td.vacio, .vacio { color: var(--suave); font-style: italic; text-align: center; padding: 18px; }
 select.estado { font: inherit; font-size: 0.84rem; padding: 5px 8px; border-radius: 8px; border: 1.5px solid var(--borde); background: #fff; }
 
-.ficha { margin-top: 18px; border: 1px solid var(--borde); border-left: 4px solid var(--azul); border-radius: 10px; padding: 16px 18px; background: #f8fafc; }
+.ficha { margin-top: 18px; border: 1px solid var(--borde); border-left: 4px solid var(--azul); border-radius: 10px; padding: 16px 18px; background: #fbf6ef; }
 .ficha h3 { font-size: 0.98rem; margin-bottom: 10px; }
 .ficha dl { display: grid; grid-template-columns: 150px 1fr; gap: 6px 12px; font-size: 0.88rem; }
 .ficha dt { color: var(--suave); font-weight: 600; }
