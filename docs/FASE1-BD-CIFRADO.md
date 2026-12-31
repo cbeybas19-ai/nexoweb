@@ -110,8 +110,20 @@ tests/                      → 19 pruebas unitarias (node --test)
 
 ## 4. Puesta en marcha (cuando exista el proyecto Supabase)
 
-> El repo no tiene secretos: todo lo que sigue se hace en Supabase y en tu equipo, nunca se
-> commitea.
+> **Responsable: Bruno (técnico).** Elena asignó la base de datos a Bruno: crear el proyecto
+> Supabase, ejecutar las migraciones, desplegar las Edge Functions, cargar los secretos,
+> crear el primer admin y dejar el respaldo restaurado. El repo no tiene secretos: todo lo que
+> sigue se hace en Supabase y en el equipo de Bruno, nunca se commitea.
+>
+> **Entregables de Bruno para que Leonardo conecte y verifique en vivo:**
+> 1. `Project URL` y `anon key` (públicas) → van en `js/config.js` y `panel/config.js`.
+> 2. Confirmación de las 4 Edge Functions desplegadas con `--no-verify-jwt` y secretos cargados.
+> 3. Salida de `verificacion.sql` (RLS activo ×4, `anon_puede = false`).
+> 4. Usuario admin de prueba creado (credenciales por canal privado, nunca en el repo).
+> 5. Evidencia de respaldo restaurado (criterio 8).
+>
+> `service_role`, `ENCRYPTION_KEY`, `SESSION_SECRET` y `SETUP_TOKEN` se quedan **solo** en
+> Supabase; no se comparten por el repo ni por chat.
 
 ### 4.1 Crear el proyecto y ejecutar el SQL
 
@@ -182,6 +194,10 @@ mismo endpoint con `Authorization: Bearer <token de admin>` y añadir `"rol":"co
 
 ## 5. Criterios de aceptación (9 puntos del plan)
 
+> Los puntos "pendiente de proyecto" corresponden a la puesta en marcha de la base de datos a
+> cargo de **Bruno (técnico)**; cuando esté desplegada, Leonardo conecta el sitio/panel y
+> levanta la evidencia de cada punto.
+
 | # | Criterio | Estado | Cómo se verifica / evidencia |
 |---|----------|--------|------------------------------|
 | 1 | RLS activo en las 4 tablas; `curl` sin sesión no lee nada | ⏳ pendiente de proyecto | `verificacion.sql` punto 1 (rls_activo = true ×4). Luego: `curl.exe "https://<ref>.supabase.co/rest/v1/clientes?select=*" -H "apikey: <anon>" -H "Authorization: Bearer <anon>"` → debe responder `permission denied` (401/403), nunca filas. |
@@ -213,7 +229,7 @@ panel probado en navegador con los 3 roles y login fallido; página sin desborde
 
 ## 7. Pendientes / bloqueos
 
-- **Bloqueo principal:** no hay proyecto Supabase ni credenciales en el equipo → no se pueden ejecutar migraciones, desplegar funciones ni verificar en vivo los puntos 1, 2, 3, 5, 6, 7, 8. Se necesita que Elena/Tomás creen el proyecto (o autoricen crearlo) y pasen `Project URL`, `anon key` y `service_role` (estas dos últimas solo para configurarlas como secretos, nunca al repo).
+- **Bloqueo principal (en manos de Bruno, técnico):** Elena asignó la base de datos a Bruno. Hasta que él cree el proyecto Supabase, ejecute las migraciones, despliegue las funciones y cargue los secretos, no se pueden verificar en vivo los puntos 1, 2, 3, 5, 6, 7 y 8. Cuando Bruno entregue `Project URL` + `anon key` y la evidencia de `verificacion.sql`, Leonardo conecta `js/config.js` y `panel/config.js`, publica y corre el checklist completo. Los secretos (`service_role`, `ENCRYPTION_KEY`, `SESSION_SECRET`, `SETUP_TOKEN`) los maneja Bruno únicamente dentro de Supabase.
 - Número real de WhatsApp (reemplaza `57000000000` en el sitio y `WHATSAPP_NUMBER` en las funciones).
 - Respaldo + restauración de prueba (criterio 8).
 - 2FA del panel: Fase 2 (columna `totp_secret` ya reservada).

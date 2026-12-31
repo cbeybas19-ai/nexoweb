@@ -26,7 +26,7 @@ sitemap.xml         → Mapa del sitio
 
 - HTML/CSS/JS puro — **sin frameworks** para el sitio y el panel
 - CSP estricta de seguridad (permite conexión solo al dominio del proyecto Supabase)
-- **Fase 1 — Base de datos + cifrado** (código completo; despliegue pendiente de proyecto Supabase):
+- **Fase 1 — Base de datos + cifrado** (código completo; despliegue a cargo de **Bruno, técnico** — ver [`docs/FASE1-BD-CIFRADO.md`](docs/FASE1-BD-CIFRADO.md) §4):
   - Supabase/PostgreSQL con 4 tablas: `clientes`, `mensajes`, `usuarios`, `auditoria`
   - RLS activo en todas las tablas (sin sesión no se lee nada; nadie accede directo salvo las Edge Functions)
   - Contraseñas con Argon2id; teléfono y email cifrados con AES-256-GCM campo por campo
