@@ -47,6 +47,20 @@ Optimizadas a **WebP** (17–59 KB cada una), con `width`/`height` para evitar C
 Fuente: Unsplash (https://unsplash.com/license — uso gratuito, sin atribución obligatoria).
 Créditos visibles en el pie: "Fotografías de muestra: Unsplash (uso libre)".
 
+## 2.1 Logo de la empresa
+
+Elena aportó el logo oficial (N de nodos de red con órbita luminosa sobre placa azul oscuro).
+Se vectorizó como `img/logo-nexoweb.svg` (4,3 KB, SVG con degradados y filtros de brillo) y se usa en:
+
+- Cabecera y pie de `index.html`, y cabecera de las 3 páginas legales.
+- Cabecera del panel interno (`panel/index.html`).
+- Favicon de la página, legal y panel (`<link rel="icon" type="image/svg+xml">`).
+- Imagen Open Graph `img/og-plantilla.webp` (compuesta con el nuevo logo).
+
+El logo conserva su azul/cian original sobre placa azul oscuro; el resto del sitio mantiene
+la paleta 2 Cálido aprobada. Si se desea que la paleta del sitio siga los azules del logo,
+es un cambio solo de variables CSS en `css/styles.css` y `panel/panel.css`.
+
 ## 3. Cambios en la página
 
 - **Hero**: foto de ambiente de trabajo a sangre + degradado cálido oscuro a la izquierda;
@@ -66,9 +80,10 @@ Créditos visibles en el pie: "Fotografías de muestra: Unsplash (uso libre)".
   ("Usamos tus datos solo para responder a tu solicitud."); se corrigió la alineación de la
   casilla de privacidad.
 - **Pie**: créditos de fotos de muestra y colores cálidos.
-- **Legal y panel**: favicon, `theme-color` implícito vía paleta y variables CSS actualizadas
-  (`styles.css?v=4` en legal; `panel.css?v=2` en panel).
-- Archivos nuevos: `img/*.webp`, `docs/FASE2-REDISENO.md`.
+- **Legal y panel**: favicon y logo oficial, paleta cálida y variables CSS actualizadas
+  (`styles.css?v=5` en legal; `panel.css?v=3` en panel).
+- **Logo oficial**: `img/logo-nexoweb.svg` en cabecera, pie, legal, panel, favicon y OG.
+- Archivos nuevos: `img/*.webp`, `img/logo-nexoweb.svg`, `docs/FASE2-REDISENO.md`.
 
 ## 4. Verificación local (Playwright + Lighthouse, 2026-12-30)
 

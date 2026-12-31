@@ -12,7 +12,7 @@ index.html          → Página principal (10 secciones)
 css/styles.css      → Estilos (responsive 320–1920)
 js/config.js        → Configuración pública (URL de la función de guardado, número WhatsApp)
 js/main.js          → Menú, animaciones, formulario → BD + WhatsApp, cookies
-img/                → Fase 2: fotos WebP de muestra (Unsplash) del hero, "Así trabajamos", portafolio y OG
+img/                → Logo oficial (logo-nexoweb.svg), fotos WebP de muestra (Unsplash) del hero, "Así trabajamos", portafolio y OG
 legal/              → Privacidad, Términos, Cookies (borradores — pendiente abogado)
 panel/              → Panel interno: Login, Leads, Clientes, Auditoría (noindex)
 supabase/           → Fase 1: migraciones SQL, Edge Functions (Deno), script de rotación de clave
@@ -61,5 +61,6 @@ npm audit         # 0 vulnerabilidades
 
 - Precios y textos: buscar `EDITAR` en `index.html`
 - Colores: variables en `css/styles.css` (`:root`, paleta "2 Cálido"); el panel replica los mismos tonos en `panel/panel.css`
+- Logo: `img/logo-nexoweb.svg` (cabecera, pie, legal, panel, favicon y OG)
 - Imágenes de muestra: `img/*.webp` (reemplazar por fotos reales del equipo cuando existan y quitar la etiqueta "muestra")
 - Al agregar o cambiar CSS/JS/imágenes, subir la versión `?v=` en `index.html` y en `legal/*.html`

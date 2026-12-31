@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="NexoWeb">
+  <defs>
+    <linearGradient id="nw-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081a3a"/>
+      <stop offset="0.55" stop-color="#030b1f"/>
+      <stop offset="1" stop-color="#01040f"/>
+    </linearGradient>
+    <radialGradient id="nw-halo" cx="0.5" cy="0.52" r="0.5">
+      <stop offset="0" stop-color="#1e90ff" stop-opacity="0.30"/>
+      <stop offset="0.6" stop-color="#0b3a7a" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="nw-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="nw-glow-fuerte" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="nw-nodo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#9beeff"/>
+      <stop offset="1" stop-color="#22b8f0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Placa azul oscuro -->
+  <rect width="120" height="120" rx="26" fill="url(#nw-bg)"/>
+  <rect width="120" height="120" rx="26" fill="url(#nw-halo)"/>
+
+  <!-- Órbita: mitad trasera (detrás de la N) -->
+  <g transform="rotate(-20 60 62)">
+    <ellipse cx="60" cy="62" rx="52" ry="19" fill="none" stroke="#2aa8e8" stroke-width="3.4" opacity="0.30"/>
+  </g>
+
+  <!-- N de red: líneas -->
+  <g fill="none" stroke="#35c1f5" stroke-width="1.15" stroke-linecap="round" opacity="0.82" filter="url(#nw-glow)">
+    <!-- Tallo izquierdo -->
+    <path d="M30 26 30 93 M42 34.5 42 85.5 M30 26 42 34.5 M42 34.5 30 43 M30 43 42 51.5 M42 51.5 30 60 M30 60 42 68.5 M42 68.5 30 77 M30 77 42 85.5 M42 85.5 30 93"/>
+    <!-- Tallo derecho -->
+    <path d="M90 26 90 93 M78 34.5 78 85.5 M90 26 78 34.5 M78 34.5 90 43 M90 43 78 51.5 M78 51.5 90 60 M90 60 78 68.5 M78 68.5 90 77 M90 77 78 85.5 M78 85.5 90 93"/>
+    <!-- Diagonal en red -->
+    <path d="M42 34.5 52 36 M52 36 51 44 M51 44 61 45 M61 45 59.5 52.5 M59.5 52.5 70 54 M70 54 68 61 M68 61 79 62.5 M79 62.5 75 70 M75 70 78 85.5"/>
+    <path d="M42 34.5 48 48 M48 48 51 44 M51 44 56 56 M56 56 59.5 52.5 M59.5 52.5 64 64 M64 64 68 61 M68 61 71 76 M71 76 75 70 M71 76 78 85.5"/>
+    <path d="M52 36 48 48 M61 45 56 56 M70 54 64 64 M79 62.5 71 76 M75 70 78 85.5"/>
+  </g>
+
+  <!-- N de red: nodos -->
+  <g fill="url(#nw-nodo)" stroke="#3fd0ff" stroke-width="1">
+    <circle cx="30" cy="26" r="3.4"/>
+    <circle cx="30" cy="43" r="2.4"/>
+    <circle cx="30" cy="60" r="2.4"/>
+    <circle cx="30" cy="77" r="2.4"/>
+    <circle cx="30" cy="93" r="3"/>
+    <circle cx="42" cy="34.5" r="2.6"/>
+    <circle cx="42" cy="51.5" r="2.3"/>
+    <circle cx="42" cy="68.5" r="2.3"/>
+    <circle cx="42" cy="85.5" r="2.4"/>
+    <circle cx="90" cy="26" r="3.4"/>
+    <circle cx="90" cy="43" r="2.4"/>
+    <circle cx="90" cy="60" r="2.4"/>
+    <circle cx="90" cy="77" r="2.4"/>
+    <circle cx="90" cy="93" r="3.2"/>
+    <circle cx="78" cy="34.5" r="2.6"/>
+    <circle cx="78" cy="51.5" r="2.3"/>
+    <circle cx="78" cy="68.5" r="2.3"/>
+    <circle cx="78" cy="85.5" r="2.7"/>
+    <circle cx="52" cy="36" r="2.4"/>
+    <circle cx="51" cy="44" r="2.2"/>
+    <circle cx="48" cy="48" r="2.2"/>
+    <circle cx="61" cy="45" r="2.4"/>
+    <circle cx="59.5" cy="52.5" r="2.2"/>
+    <circle cx="56" cy="56" r="2.2"/>
+    <circle cx="70" cy="54" r="2.4"/>
+    <circle cx="68" cy="61" r="2.2"/>
+    <circle cx="64" cy="64" r="2.2"/>
+    <circle cx="79" cy="62.5" r="2.4"/>
+    <circle cx="75" cy="70" r="2.3"/>
+    <circle cx="71" cy="76" r="2.2"/>
+  </g>
+
+  <!-- Órbita: mitad delantera (pasa por delante de la N) -->
+  <g transform="rotate(-20 60 62)" filter="url(#nw-glow-fuerte)">
+    <path d="M8 62 A52 19 0 0 0 112 62" fill="none" stroke="#19b5f2" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M11 63 A49.2 16.4 0 0 0 109 63" fill="none" stroke="#9feaff" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+  </g>
+</svg>
